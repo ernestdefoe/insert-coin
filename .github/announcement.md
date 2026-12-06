@@ -77,7 +77,7 @@ Then enable **Insert Coin** in the admin panel. The arcade is at `/arcade`.
 
 Free and MIT licensed. Flash games through Ruffle are planned as a separate, optional add-on.
 
-- [Try it on the showcase](https://ernestdefoe.dev/arcade)
+- [Try it on the showcase](https://showcase.ernestdefoe.online/arcade)
 - [Source code on GitHub](https://github.com/ernestdefoe/insert-coin)
 - [Getting more games into Insert Coin](https://github.com/ernestdefoe/insert-coin/blob/main/docs/MAKING-GAMES.md)
 
