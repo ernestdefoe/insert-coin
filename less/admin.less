@@ -107,9 +107,10 @@
 
 // Core's controls are 36px tall with 8px padding, but phones give them a 24px
 // line-height: 8 + 24 + 8 is more than 36, so the chosen option and the file
-// picker's button were clipped at the bottom. With a 20px line and no fixed
-// height they size to their text: 36px in Chrome, and as tall as iOS's native
-// select needs (it ignores line-height).
+// picker's button were clipped at the bottom. On phones only, with a 20px line
+// and no fixed height, they size to their text and to iOS's native select
+// (which ignores line-height). Desktop keeps core's 36px, level with the
+// inputs under any theme.
 .InsertCoinGameModal {
   // Core's Select (for its caret), full width like the inputs around it.
   .Select {
@@ -122,10 +123,12 @@
     width: 100%;
   }
 
-  select.FormControl,
-  input[type='file'].FormControl {
-    height: auto;
-    min-height: 36px;
-    line-height: 1.25;
+  @media @phone {
+    select.FormControl,
+    input[type='file'].FormControl {
+      height: auto;
+      min-height: 36px;
+      line-height: 1.25;
+    }
   }
 }
