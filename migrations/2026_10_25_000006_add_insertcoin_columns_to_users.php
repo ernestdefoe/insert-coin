@@ -1,7 +1,5 @@
 <?php
 
-use Flarum\Database\Migration;
-
 /**
  * Crowns held, counted on the member so a crown can show on any user card and
  * the Hall of Fame is one indexed query; and the arcade ban.
