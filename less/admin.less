@@ -80,7 +80,8 @@
 
 .InsertCoinGameModal-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  // One column on phones, so a long choice ("Highest score wins") is never cut off.
+  grid-template-columns: repeat(auto-fit, minmax(~"min(200px, 100%)", 1fr));
   gap: 12px;
 }
 .InsertCoinAdmin-more {
@@ -101,5 +102,19 @@
 
   .helpText {
     margin: 0;
+  }
+}
+
+// Core's controls are 36px tall with 8px padding, but phones give them a 24px
+// line-height: 8 + 24 + 8 is more than 36, so the chosen option and the file
+// picker's button were clipped at the bottom. With a 20px line and no fixed
+// height they size to their text: 36px in Chrome, and as tall as iOS's native
+// select needs (it ignores line-height).
+.InsertCoinGameModal {
+  select.FormControl,
+  input[type='file'].FormControl {
+    height: auto;
+    min-height: 36px;
+    line-height: 1.25;
   }
 }
