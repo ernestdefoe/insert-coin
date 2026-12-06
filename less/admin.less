@@ -111,6 +111,17 @@
 // height they size to their text: 36px in Chrome, and as tall as iOS's native
 // select needs (it ignores line-height).
 .InsertCoinGameModal {
+  // Core's Select (for its caret), full width like the inputs around it.
+  .Select {
+    display: flex;
+    align-items: center;
+    width: 100%;
+  }
+
+  .Select-input {
+    width: 100%;
+  }
+
   select.FormControl,
   input[type='file'].FormControl {
     height: auto;

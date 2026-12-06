@@ -2,6 +2,7 @@ import app from 'flarum/admin/app';
 import FormModal, { type IFormModalAttrs } from 'flarum/common/components/FormModal';
 import Button from 'flarum/common/components/Button';
 import Switch from 'flarum/common/components/Switch';
+import Select from 'flarum/common/components/Select';
 import Stream from 'flarum/common/utils/Stream';
 import extractText from 'flarum/common/utils/extractText';
 import type Mithril from 'mithril';
@@ -17,10 +18,6 @@ import type { Category, Game } from '../../common/api';
 export const bind = (stream: Stream<any>) => ({
   value: stream(),
   oninput: (e: InputEvent) => stream((e.target as HTMLInputElement).value),
-});
-export const choose = (stream: Stream<any>) => ({
-  value: stream(),
-  onchange: (e: Event) => stream((e.target as HTMLSelectElement).value),
 });
 
 const t = (key: string, params: Record<string, unknown> = {}) => app.translator.trans(`ernestdefoe-insert-coin.admin.game.${key}`, params);
@@ -68,6 +65,17 @@ export default class GameModal extends FormModal<GameModalAttrs> {
     return this.attrs.game ? t('edit_title', { title: this.attrs.game.title }) : t('add_title');
   }
 
+  /**
+   * Core's Select, for its caret (iOS draws none on a bare <select>). 🚨 Keys
+   * are never bare numbers: JS lists integer-like keys first and ascending,
+   * which would sink "No category" to the bottom and lose the admin's order.
+   */
+  categoryOptions(): Record<string, string> {
+    const options: Record<string, string> = { none: extractText(t('no_category')) };
+    this.attrs.categories.forEach((c) => (options['c' + c.id] = c.name));
+    return options;
+  }
+
   isUrl() {
     return !this.attrs.game || this.attrs.game.source === 'url';
   }
@@ -92,12 +100,11 @@ export default class GameModal extends FormModal<GameModalAttrs> {
           </div>
           <div className="Form-group">
             <label>{t('category')}</label>
-            <select className="FormControl" {...choose(f.categoryId)}>
-              <option value="">{extractText(t('no_category'))}</option>
-              {this.attrs.categories.map((c) => (
-                <option value={String(c.id)}>{c.name}</option>
-              ))}
-            </select>
+            <Select
+              value={f.categoryId() ? 'c' + f.categoryId() : 'none'}
+              options={this.categoryOptions()}
+              onchange={(key: string) => f.categoryId(key === 'none' ? '' : key.slice(1))}
+            />
           </div>
 
           {this.isUrl() ? (
@@ -143,10 +150,11 @@ export default class GameModal extends FormModal<GameModalAttrs> {
           <div className="InsertCoinGameModal-row">
             <div className="Form-group">
               <label>{t('score_order')}</label>
-              <select className="FormControl" {...choose(f.scoreOrder)}>
-                <option value="high">{extractText(t('score_high'))}</option>
-                <option value="low">{extractText(t('score_low'))}</option>
-              </select>
+              <Select
+                value={f.scoreOrder()}
+                options={{ high: extractText(t('score_high')), low: extractText(t('score_low')) }}
+                onchange={f.scoreOrder}
+              />
             </div>
             {text('scoreLabel', 'score_label', { maxlength: 30, placeholder: extractText(t('score_label_placeholder')) })}
           </div>
