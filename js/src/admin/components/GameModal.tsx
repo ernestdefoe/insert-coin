@@ -8,6 +8,21 @@ import type Mithril from 'mithril';
 import { manage, upload } from '../api';
 import type { Category, Game } from '../../common/api';
 
+/**
+ * A field wired to a Stream, by hand. 🚨 Not core's `bidi`: on Flarum 2.1 it
+ * reads `.attrs.value` from each child of a <select>, and options built with
+ * .map() are one nested array with no attrs, so opening the modal threw and
+ * left the admin page's modals stuck (mabioca, d/204 #9).
+ */
+export const bind = (stream: Stream<any>) => ({
+  value: stream(),
+  oninput: (e: InputEvent) => stream((e.target as HTMLInputElement).value),
+});
+export const choose = (stream: Stream<any>) => ({
+  value: stream(),
+  onchange: (e: Event) => stream((e.target as HTMLSelectElement).value),
+});
+
 const t = (key: string, params: Record<string, unknown> = {}) => app.translator.trans(`ernestdefoe-insert-coin.admin.game.${key}`, params);
 
 interface GameModalAttrs extends IFormModalAttrs {
@@ -62,7 +77,7 @@ export default class GameModal extends FormModal<GameModalAttrs> {
     const text = (key: string, label: string, attrs: Record<string, unknown> = {}) => (
       <div className="Form-group">
         <label>{t(label)}</label>
-        <input className="FormControl" bidi={f[key]} {...attrs} />
+        <input className="FormControl" {...bind(f[key])} {...attrs} />
       </div>
     );
 
@@ -73,11 +88,11 @@ export default class GameModal extends FormModal<GameModalAttrs> {
           {text('slug', 'slug', { maxlength: 100, placeholder: extractText(t('slug_placeholder')) })}
           <div className="Form-group">
             <label>{t('description')}</label>
-            <textarea className="FormControl" rows={3} maxlength={2000} bidi={f.description} />
+            <textarea className="FormControl" rows={3} maxlength={2000} {...bind(f.description)} />
           </div>
           <div className="Form-group">
             <label>{t('category')}</label>
-            <select className="FormControl" bidi={f.categoryId}>
+            <select className="FormControl" {...choose(f.categoryId)}>
               <option value="">{extractText(t('no_category'))}</option>
               {this.attrs.categories.map((c) => (
                 <option value={String(c.id)}>{c.name}</option>
@@ -128,7 +143,7 @@ export default class GameModal extends FormModal<GameModalAttrs> {
           <div className="InsertCoinGameModal-row">
             <div className="Form-group">
               <label>{t('score_order')}</label>
-              <select className="FormControl" bidi={f.scoreOrder}>
+              <select className="FormControl" {...choose(f.scoreOrder)}>
                 <option value="high">{extractText(t('score_high'))}</option>
                 <option value="low">{extractText(t('score_low'))}</option>
               </select>

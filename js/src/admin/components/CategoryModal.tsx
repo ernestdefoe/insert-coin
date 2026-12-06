@@ -4,6 +4,7 @@ import Button from 'flarum/common/components/Button';
 import Stream from 'flarum/common/utils/Stream';
 import type Mithril from 'mithril';
 import { manage } from '../api';
+import { bind } from './GameModal';
 import type { Category } from '../../common/api';
 
 const t = (key: string) => app.translator.trans(`ernestdefoe-insert-coin.admin.categories.${key}`);
@@ -37,11 +38,11 @@ export default class CategoryModal extends FormModal<CategoryModalAttrs> {
         <div className="Form">
           <div className="Form-group">
             <label>{t('name')}</label>
-            <input className="FormControl" bidi={this.name} required maxlength={100} />
+            <input className="FormControl" {...bind(this.name)} required maxlength={100} />
           </div>
           <div className="Form-group">
             <label>{t('icon')}</label>
-            <input className="FormControl" bidi={this.icon} placeholder="fas fa-gamepad" maxlength={100} />
+            <input className="FormControl" {...bind(this.icon)} placeholder="fas fa-gamepad" maxlength={100} />
             <p className="helpText">{t('icon_help')}</p>
           </div>
           <div className="Form-group">
