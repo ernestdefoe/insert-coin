@@ -66,14 +66,14 @@
   margin: 0 0 12px;
 
   .icon {
-    margin-right: 4px;
+    margin-inline-end: 4px;
   }
 }
 
 // ------------------------------------------------------------------ hero
 
 .InsertCoinHero .Hero-title .icon {
-  margin-right: 6px;
+  margin-inline-end: 6px;
 }
 
 // ----------------------------------------------------------------- floor
@@ -242,7 +242,7 @@
 
 .InsertCoinCard-champion {
   position: absolute;
-  left: 10px;
+  inset-inline-start: 10px;
   bottom: 10px;
 
   .Avatar {
@@ -254,7 +254,7 @@
 .InsertCoinCard-off {
   position: absolute;
   top: 8px;
-  right: 8px;
+  inset-inline-end: 8px;
   padding: 2px 8px;
   border-radius: 999px;
   background: rgba(0, 0, 0, 0.7);
@@ -413,7 +413,7 @@
 
   span::before {
     content: '·';
-    margin-right: 10px;
+    margin-inline-end: 10px;
   }
 }
 
@@ -652,8 +652,8 @@
 
 .InsertCoinOverlay-hiscore {
   top: 16px;
-  left: 0;
-  right: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
   display: flex;
   justify-content: center;
   gap: 10px;
@@ -673,7 +673,7 @@
 
 .InsertCoinOverlay-credit {
   bottom: 14px;
-  right: 18px;
+  inset-inline-end: 18px;
   opacity: 0.75;
 }
 
@@ -801,8 +801,8 @@
 
     .InsertCoinCabinet-controls {
       position: fixed;
-      left: 0;
-      right: 0;
+      inset-inline-start: 0;
+      inset-inline-end: 0;
       bottom: 0;
       height: 52px;
       margin: 0;
@@ -971,7 +971,7 @@
 }
 
 .InsertCoinBoard-myRank {
-  margin-left: auto;
+  margin-inline-start: auto;
   font-weight: 800;
 }
 
@@ -1064,7 +1064,7 @@
   display: flex;
   gap: 8px;
   align-items: center;
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .InsertCoinBests {
@@ -1111,14 +1111,14 @@
 
 .InsertCoinBests-crown {
   color: @ic-gold;
-  margin-right: 4px;
+  margin-inline-end: 4px;
 }
 
 .InsertCoinBests-at {
   color: var(--muted-color);
   font-size: 12px;
   width: 90px;
-  text-align: right;
+  text-align: end;
 
   @media @phone {
     display: none;
@@ -1160,4 +1160,9 @@
 .InsertCoinQueue-actions {
   display: flex;
   gap: 8px;
+}
+
+// Back and next arrows follow the reading direction on right-to-left forums.
+:dir(rtl) .InsertCoinGame-crumbs .fa-arrow-left {
+  transform: scaleX(-1);
 }
